@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCRM — Configurações</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./index.css">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./guard.js"></script>
+
+    <script src="./sidebar.js" defer></script>
+    <script src="./theme.js" defer></script>
+    <script src="./config.js" defer></script>
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="dynamic-sidebar">
+        <!-- Carregado dinamicamente pelo sidebar.js -->
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="main fade-in">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+          <div class="top-actions" style="margin-left: auto;">
+            <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+            <button class="icon-btn"><i class="fa-regular fa-moon"></i></button>
+            <div class="profile">
+              <img src="https://i.pravatar.cc/100" alt="">
+              <div>
+                <strong>Seu Nome</strong>
+                <p style="font-size:12px;color:#94a3b8;">Freelancer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="hero">
+          <h2>Configurações ⚙️</h2>
+          <p>Personalize sua experiência e gerencie sua conta.</p>
+        </section>
+
+        <section class="grid" style="grid-template-columns: 1fr;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2>Perfil</h2>
+            </div>
+            <form id="profile-form" style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <label style="color: #94a3b8;">URL da Foto de Perfil</label>
+                <input type="text" id="user-photo-url" placeholder="https://exemplo.com/foto.jpg" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 15px; border-radius: 12px; color: #fff;">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <label style="color: #94a3b8;">Nome de Exibição</label>
+                <input type="text" id="user-display-name" placeholder="Seu Nome" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 15px; border-radius: 12px; color: #fff;">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <label style="color: #94a3b8;">E-mail</label>
+                <input type="email" id="user-email" placeholder="seu@email.com" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 15px; border-radius: 12px; color: #fff;">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: fit-content;">Salvar Alterações</button>
+            </form>
+
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--border);">
+              <h3 style="color: var(--red); margin-bottom: 15px;">Zona de Perigo ⚠️</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 20px;">Isso apagará permanentemente todos os seus dados (clientes, projetos, finanças e tarefas).</p>
+              <button id="reset-all-data" class="btn" style="background: var(--red); color: #fff;">Zerar Todo o Sistema</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>

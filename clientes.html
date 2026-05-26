@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCRM — Clientes</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./index.css">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./guard.js"></script>
+
+    <script src="./sidebar.js" defer></script>
+    <script src="./theme.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./clientes.js" defer></script>
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="dynamic-sidebar">
+        <!-- Carregado dinamicamente pelo sidebar.js -->
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="main fade-in">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar clientes...">
+          </div>
+
+          <div class="top-actions">
+
+            <button class="icon-btn">
+              <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="icon-btn">
+              <i class="fa-regular fa-moon"></i>
+            </button>
+
+            <div class="profile">
+              <img src="https://i.pravatar.cc/100" alt="">
+              <div>
+                <strong>Seu Nome</strong>
+                <p style="font-size:12px;color:#94a3b8;">Freelancer</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <section class="hero">
+          <h2>Gestão de Clientes 👥</h2>
+          <p>Visualize e gerencie sua base de contatos e parceiros.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="open-client-modal">Adicionar Cliente</button>
+          </div>
+        </section>
+
+        <section class="grid" style="grid-template-columns: 1fr;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2>Lista de Clientes</h2>
+            </div>
+            <div class="clients" id="clients-container">
+              <!-- Clientes carregados dinamicamente -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- MODAL NOVO CLIENTE -->
+    <div class="modal" id="client-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Novo Cliente 👥</h2>
+          <button class="close-modal" id="close-client-modal">&times;</button>
+        </div>
+        <form id="client-form">
+          <div class="form-group">
+            <label>Nome do Cliente</label>
+            <input type="text" id="client-name" placeholder="Ex: João Silva" required>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="client-email" placeholder="Ex: joao@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Projeto Relacionado</label>
+            <input type="text" id="client-project" placeholder="Ex: Website Institucional" required>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="client-status">
+              <option value="active">Ativo</option>
+              <option value="pending">Pendente</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar Cliente</button>
+        </form>
+      </div>
+    </div>
+
+  </body>
+
+</html>

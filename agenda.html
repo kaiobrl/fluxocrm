@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCRM — Agenda</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./index.css">
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./guard.js"></script>
+
+    <script src="./sidebar.js" defer></script>
+    <script src="./theme.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./agenda.js" defer></script>
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="dynamic-sidebar">
+        <!-- Carregado dinamicamente pelo sidebar.js -->
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="main fade-in">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar eventos...">
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+            <button class="icon-btn"><i class="fa-regular fa-moon"></i></button>
+            <div class="profile">
+              <img src="https://i.pravatar.cc/100" alt="">
+              <div>
+                <strong>Seu Nome</strong>
+                <p style="font-size:12px;color:#94a3b8;">Freelancer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="hero">
+          <h2>Minha Agenda 📅</h2>
+          <p>Organize suas reuniões, prazos e compromissos importantes.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="open-event-modal">Novo Evento</button>
+          </div>
+        </section>
+
+        <section class="grid" style="grid-template-columns: 1fr;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2>Próximos Compromissos</h2>
+            </div>
+            <div class="clients" id="agenda-container">
+              <!-- Eventos carregados dinamicamente -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- MODAL NOVO EVENTO -->
+    <div class="modal" id="event-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Novo Evento 📅</h2>
+          <button class="close-modal" id="close-event-modal">&times;</button>
+        </div>
+        <form id="event-form">
+          <div class="form-group">
+            <label>Título do Evento</label>
+            <input type="text" id="event-title" placeholder="Ex: Reunião de Briefing" required>
+          </div>
+          <div class="form-group">
+            <label>Data e Hora</label>
+            <input type="text" id="event-time" placeholder="Ex: Amanhã, às 14:00" required>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="event-type">
+              <option value="blue">Online (Vídeo)</option>
+              <option value="purple">Importante (Prazo)</option>
+              <option value="green">Presencial</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Agendar Evento</button>
+        </form>
+      </div>
+    </div>
+
+  </body>
+
+</html>

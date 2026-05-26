@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCRM — Kanban</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./index.css">
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./guard.js"></script>
+
+    <script src="./sidebar.js" defer></script>
+    <script src="./theme.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./kanban.js" defer></script>
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="dynamic-sidebar">
+        <!-- Carregado dinamicamente pelo sidebar.js -->
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="main fade-in">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar tarefas...">
+          </div>
+
+          <div class="top-actions">
+            <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+            <button class="icon-btn"><i class="fa-regular fa-moon"></i></button>
+            <div class="profile">
+              <img src="https://i.pravatar.cc/100" alt="">
+              <div>
+                <strong>Seu Nome</strong>
+                <p style="font-size:12px;color:#94a3b8;">Freelancer</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <section class="hero">
+          <h2>Quadro Kanban 📋</h2>
+          <p>Organize suas tarefas e otimize seu fluxo de trabalho.</p>
+          <div class="hero-buttons" style="margin-top: 20px;">
+            <button class="btn btn-primary" id="open-modal">
+              <i class="fa-solid fa-plus"></i> Nova Tarefa
+            </button>
+          </div>
+        </section>
+
+        <section class="stats kanban-board" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="card kanban-column" data-status="todo">
+            <h3 style="margin-bottom: 15px; color: #fff;">A Fazer</h3>
+            <div class="tasks-container" id="todo-container" style="display: flex; flex-direction: column; gap: 15px; min-height: 200px;">
+              <!-- Tarefas carregadas dinamicamente -->
+            </div>
+          </div>
+          <div class="card kanban-column" data-status="inprogress">
+            <h3 style="margin-bottom: 15px; color: #fff;">Em Progresso</h3>
+            <div class="tasks-container" id="inprogress-container" style="display: flex; flex-direction: column; gap: 15px; min-height: 200px;">
+              <!-- Tarefas carregadas dinamicamente -->
+            </div>
+          </div>
+          <div class="card kanban-column" data-status="done">
+            <h3 style="margin-bottom: 15px; color: #fff;">Concluído</h3>
+            <div class="tasks-container" id="done-container" style="display: flex; flex-direction: column; gap: 15px; min-height: 200px;">
+              <!-- Tarefas carregadas dinamicamente -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- MODAL NOVA TAREFA -->
+    <div class="modal" id="task-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Nova Tarefa 📝</h2>
+          <button class="close-modal" id="close-modal">&times;</button>
+        </div>
+        <form id="task-form">
+          <div class="form-group">
+            <label>Título da Tarefa</label>
+            <input type="text" id="task-title" placeholder="Ex: Criar Landing Page" required>
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="task-desc" rows="3" placeholder="Detalhes da tarefa..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Categoria (Tag)</label>
+            <select id="task-tag">
+              <option value="tag-ui">UI DESIGN</option>
+              <option value="tag-dev">DESENVOLVIMENTO</option>
+              <option value="tag-front">FRONT-END</option>
+              <option value="tag-back">BACK-END</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Criar Tarefa</button>
+        </form>
+      </div>
+    </div>
+
+  </body>
+
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowCRM — Freelancer Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./index.css">
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./guard.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="./sidebar.js" defer></script>
+    <script src="./theme.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./index.js" defer></script>
+  </head>
+
+  <body>
+
+    <div class="app">
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar" id="dynamic-sidebar">
+        <!-- Carregado dinamicamente pelo sidebar.js -->
+      </aside>
+
+      <!-- MAIN -->
+
+      <main class="main fade-in">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar clientes, projetos...">
+          </div>
+
+          <div class="top-actions">
+
+            <button class="icon-btn">
+              <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <button class="icon-btn">
+              <i class="fa-regular fa-moon"></i>
+            </button>
+
+            <div class="profile">
+              <img src="https://i.pravatar.cc/100" alt="">
+
+              <div>
+                <strong>Seu Nome</strong>
+                <p style="font-size:12px;color:#94a3b8;">
+                  Freelancer
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+          <h2>
+            Bem-vindo ao seu CRM 🚀
+          </h2>
+
+          <p>
+            Gerencie clientes, projetos, tarefas e finanças em um único lugar.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a href="relatorios.html" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">
+              Ver Relatórios
+            </a>
+
+          </div>
+
+        </section>
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>Receita Mensal</h3>
+                <h1 id="dash-revenue">R$ 0</h1>
+                <div class="growth" id="dash-revenue-growth">
+                  +0% este mês
+                </div>
+              </div>
+              <div class="card-icon blue">
+                <i class="fa-solid fa-dollar-sign"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>Projetos Ativos</h3>
+                <h1 id="dash-projects">0</h1>
+                <div class="growth" id="dash-projects-growth">
+                  +0 novos projetos
+                </div>
+              </div>
+              <div class="card-icon purple">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>Clientes</h3>
+                <h1 id="dash-clients">0</h1>
+                <div class="growth" id="dash-clients-growth">
+                  +0 clientes
+                </div>
+              </div>
+              <div class="card-icon green">
+                <i class="fa-solid fa-users"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>Tarefas</h3>
+                <h1 id="dash-tasks">0</h1>
+                <div class="growth" id="dash-tasks-growth">
+                  0 concluídas hoje
+                </div>
+              </div>
+              <div class="card-icon orange">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- GRID -->
+
+        <section class="grid">
+
+          <!-- CHART -->
+
+          <div class="chart-card">
+
+            <div class="chart-header">
+
+              <div>
+                <h2>Analytics Financeiro</h2>
+                <p style="color:#94a3b8;margin-top:5px;">
+                  Receita dos últimos meses
+                </p>
+              </div>
+
+            </div>
+
+            <canvas id="financeChart"></canvas>
+
+          </div>
+
+          <!-- CLIENTS -->
+
+          <div class="chart-card">
+
+            <div class="chart-header">
+              <div>
+                <h2>Clientes Recentes</h2>
+              </div>
+            </div>
+
+            <div class="clients" id="dash-clients-list">
+              <!-- Carregado dinamicamente -->
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- TASKS -->
+
+        <section class="tasks" id="dash-tasks-list">
+          <!-- Carregado dinamicamente -->
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- SCRIPT REMOVED - NOW IN index.js -->
+
+
+  </body>
+
+</html>
